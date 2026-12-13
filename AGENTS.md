@@ -85,6 +85,7 @@ make -j"$(nproc)" O=out ARCH=arm64 \
   CROSS_COMPILE_ARM32=$TC/bin/arm-linux-gnueabi- \
   CROSS_COMPILE_COMPAT=$TC/bin/arm-linux-gnueabi- \
   CLANG_TRIPLE=aarch64-linux-gnu- \
+  KBUILD_BUILD_USER=build KBUILD_BUILD_HOST=localhost \
   HOSTCC=gcc HOSTCXX=g++ HOSTLD=ld
 ```
 

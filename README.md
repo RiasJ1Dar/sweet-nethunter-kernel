@@ -62,11 +62,15 @@ ARGS="O=out ARCH=arm64 \
   CROSS_COMPILE=$TC/bin/aarch64-linux-gnu- \
   CROSS_COMPILE_ARM32=$TC/bin/arm-linux-gnueabi- \
   CROSS_COMPILE_COMPAT=$TC/bin/arm-linux-gnueabi- \
+  KBUILD_BUILD_USER=build KBUILD_BUILD_HOST=localhost \
   HOSTCC=gcc HOSTCXX=g++ HOSTLD=ld"
 
 make $ARGS vendor/sdmsteppe-perf_defconfig vendor/sweet.config vendor/nethunter.config
 make -j"$(nproc)" $ARGS
 ```
+
+`KBUILD_BUILD_USER` and `KBUILD_BUILD_HOST` keep the login and machine name of
+the build box out of the kernel banner (`/proc/version`).
 
 Output: `out/arch/arm64/boot/Image` (and `Image.gz`) plus 15 `.ko` files.
 
